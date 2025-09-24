@@ -42,15 +42,17 @@ PRD
 
 #### **5. 기술 스택 (Required Tech Stack)**
 
-- **프론트엔드/백엔드:** Next.js (App Router)
-- **데이터베이스/인증:** Supabase (Auth, Database)
+- **프론트엔드/백엔드:** Next.js 15 (App Router, Server Components, Server Actions)
+- **UI 라이브러리:** React 19, Tailwind CSS 4
+- **데이터베이스/인증:** Supabase (Auth, Database, Storage, TypeScript 지원)
 - **핵심 로직/자동화:** n8n (모든 백엔드 로직 처리)
+- **개발 도구:** TypeScript, ESLint, pnpm
 
 #### **6. n8n 웹훅 연동 명세 (n8n Webhook Integration) - ⭐ 시간 기반 자동 분류**
 
 - **Request (Next.js → n8n):**
 
-  - Next.js는 이미지 파일과 사용자 ID만을 `multipart/form-data` 형식으로 n8n 웹훅에 POST 요청한다. **끼니 정보는 절대 포함하지 않는다.**
+  - Next.js Server Actions를 통해 이미지 파일과 사용자 ID만을 `multipart/form-data` 형식으로 n8n 웹훅에 POST 요청한다. **끼니 정보는 절대 포함하지 않는다.**
   - **요청 데이터:**
     1.  `image`: 실제 이미지 바이너리 파일
     2.  `userId`: Supabase에서 인증된 사용자의 ID
